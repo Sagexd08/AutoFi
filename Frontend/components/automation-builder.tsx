@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { useStore } from "@/lib/store"
+import { useShallow } from "zustand/react/shallow"
 import type { AutomationRequest } from "@/lib/api-client"
 import { Button } from "@/components/ui/button"
 import {
@@ -71,7 +72,12 @@ export function AutomationBuilder({ onSuccess }: AutomationBuilderProps) {
   const [loading, setLoading] = useState(false)
   const [aiMode, setAiMode] = useState(false)
   const [aiPrompt, setAiPrompt] = useState("")
-  const { addAutomation, createAutomationWithAI } = useStore()
+  const { addAutomation, createAutomationWithAI } = useStore(
+    useShallow((state) => ({
+      addAutomation: state.addAutomation,
+      createAutomationWithAI: state.createAutomationWithAI,
+    }))
+  )
 
   const form = useForm<AutomationFormData>({
     resolver: zodResolver(automationSchema),
