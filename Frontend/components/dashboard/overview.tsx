@@ -6,9 +6,11 @@ import { StatsCard } from "./stats-card"
 import { motion } from "framer-motion"
 
 export default function DashboardOverview() {
-  const { automations, wallet, totalProcessed, pendingAlerts, loading } = useStore()
-
-  const activeCount = automations.filter((a) => a.status === "active").length
+  const activeCount = useStore((state) => state.automations.filter((a) => a.status === "active").length)
+  const walletBalance = useStore((state) => state.wallet.balance)
+  const totalProcessed = useStore((state) => state.totalProcessed)
+  const pendingAlerts = useStore((state) => state.pendingAlerts)
+  const loading = useStore((state) => state.loading)
 
   return (
     <motion.div className="mb-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
@@ -31,7 +33,7 @@ export default function DashboardOverview() {
         />
         <StatsCard
           label="Wallet Balance"
-          value={wallet.balance ? `${wallet.balance} CELO` : "0 CELO"}
+          value={walletBalance ? `${walletBalance} CELO` : "0 CELO"}
           icon={Wallet}
           color="accent"
           delay={0.2}
