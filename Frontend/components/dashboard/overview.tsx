@@ -1,12 +1,25 @@
 "use client"
 
 import { useStore } from "@/lib/store"
+import { useShallow } from "zustand/react/shallow"
 import { Wallet, TrendingUp, Zap, AlertCircle } from "lucide-react"
 import { StatsCard } from "./stats-card"
 import { motion } from "framer-motion"
 
 export default function DashboardOverview() {
-  const { automations, wallet, totalProcessed, pendingAlerts, loading } = useStore()
+  // ⚡ Bolt Optimization: Use useShallow to prevent unnecessary re-renders.
+  // Previously, destructuring the store subscribed to ALL state changes.
+  // Now we only re-render when these specific fields change.
+  // We also select wallet.balance directly to avoid re-renders on other wallet changes (like token list updates).
+  const { automations, walletBalance, totalProcessed, pendingAlerts, loading } = useStore(
+    useShallow((state) => ({
+      automations: state.automations,
+      walletBalance: state.wallet.balance,
+      totalProcessed: state.totalProcessed,
+      pendingAlerts: state.pendingAlerts,
+      loading: state.loading,
+    }))
+  )
 
   const activeCount = automations.filter((a) => a.status === "active").length
 
@@ -31,7 +44,7 @@ export default function DashboardOverview() {
         />
         <StatsCard
           label="Wallet Balance"
-          value={wallet.balance ? `${wallet.balance} CELO` : "0 CELO"}
+          value={walletBalance ? `${walletBalance} CELO` : "0 CELO"}
           icon={Wallet}
           color="accent"
           delay={0.2}
