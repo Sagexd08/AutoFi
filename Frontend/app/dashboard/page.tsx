@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useStore } from "@/lib/store"
+import { useShallow } from "zustand/react/shallow"
 import Navbar from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,7 +12,24 @@ import { Plus, Play, Pause, Trash2, ExternalLink } from "lucide-react"
 
 export default function Dashboard() {
   const router = useRouter()
-  const { automations, loadAutomations, pauseAutomation, resumeAutomation, deleteAutomation } = useStore()
+
+  // ⚡ Bolt: Optimized to use granular selectors with useShallow
+  // Prevents re-renders when other parts of the store (like wallet) change
+  const {
+    automations,
+    loadAutomations,
+    pauseAutomation,
+    resumeAutomation,
+    deleteAutomation
+  } = useStore(
+    useShallow((state) => ({
+      automations: state.automations,
+      loadAutomations: state.loadAutomations,
+      pauseAutomation: state.pauseAutomation,
+      resumeAutomation: state.resumeAutomation,
+      deleteAutomation: state.deleteAutomation,
+    }))
+  )
 
   useEffect(() => {
     loadAutomations()
