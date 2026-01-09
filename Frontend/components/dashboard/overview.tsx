@@ -1,12 +1,21 @@
 "use client"
 
 import { useStore } from "@/lib/store"
+import { useShallow } from "zustand/react/shallow"
 import { Wallet, TrendingUp, Zap, AlertCircle } from "lucide-react"
 import { StatsCard } from "./stats-card"
 import { motion } from "framer-motion"
 
 export default function DashboardOverview() {
-  const { automations, wallet, totalProcessed, pendingAlerts, loading } = useStore()
+  const { automations, wallet, totalProcessed, pendingAlerts, loading } = useStore(
+    useShallow((state) => ({
+      automations: state.automations,
+      wallet: state.wallet,
+      totalProcessed: state.totalProcessed,
+      pendingAlerts: state.pendingAlerts,
+      loading: state.loading,
+    }))
+  )
 
   const activeCount = automations.filter((a) => a.status === "active").length
 

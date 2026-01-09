@@ -1,12 +1,19 @@
 "use client"
 
 import { useStore } from "@/lib/store"
+import { useShallow } from "zustand/react/shallow"
 import { AutomationCard } from "./automation-card"
 import { motion } from "framer-motion"
 import { useRouter } from "next/navigation"
 
 export default function DashboardCards() {
-  const { automations, pauseAutomation, resumeAutomation } = useStore()
+  const { automations, pauseAutomation, resumeAutomation } = useStore(
+    useShallow((state) => ({
+      automations: state.automations,
+      pauseAutomation: state.pauseAutomation,
+      resumeAutomation: state.resumeAutomation,
+    }))
+  )
   const router = useRouter()
 
   const handleViewDetails = (id: string) => {
