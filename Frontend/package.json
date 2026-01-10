@@ -4,7 +4,7 @@
   "description": "Autofi - The AI Operating System for Web3",
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "next build --webpack",
     "dev": "next dev -p 3002",
     "lint": "echo 'Linting disabled for now'",
     "start": "next start -p 3002"
@@ -74,7 +74,9 @@
     "wagmi": "^2.14.16",
     "ws": "^8.18.3",
     "zod": "^3.24.4",
-    "zustand": "latest"
+    "zustand": "latest",
+    "pino": "^9.6.0",
+    "thread-stream": "^3.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
