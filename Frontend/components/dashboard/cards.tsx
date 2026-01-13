@@ -6,7 +6,10 @@ import { motion } from "framer-motion"
 import { useRouter } from "next/navigation"
 
 export default function DashboardCards() {
-  const { automations, pauseAutomation, resumeAutomation } = useStore()
+  // Optimization: Select specific state slices to prevent re-renders when unrelated state (like wallet) changes.
+  const automations = useStore((state) => state.automations)
+  const pauseAutomation = useStore((state) => state.pauseAutomation)
+  const resumeAutomation = useStore((state) => state.resumeAutomation)
   const router = useRouter()
 
   const handleViewDetails = (id: string) => {
