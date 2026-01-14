@@ -11,7 +11,14 @@ import { Plus, Play, Pause, Trash2, ExternalLink } from "lucide-react"
 
 export default function Dashboard() {
   const router = useRouter()
-  const { automations, loadAutomations, pauseAutomation, resumeAutomation, deleteAutomation } = useStore()
+
+  // Selector optimization: Select individual properties to avoid unnecessary re-renders
+  // when other parts of the store (like wallet) update.
+  const automations = useStore((state) => state.automations)
+  const loadAutomations = useStore((state) => state.loadAutomations)
+  const pauseAutomation = useStore((state) => state.pauseAutomation)
+  const resumeAutomation = useStore((state) => state.resumeAutomation)
+  const deleteAutomation = useStore((state) => state.deleteAutomation)
 
   useEffect(() => {
     loadAutomations()
