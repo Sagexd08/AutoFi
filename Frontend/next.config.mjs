@@ -10,6 +10,15 @@ const nextConfig = {
   env: {
     PORT: '3002',
   },
+  serverExternalPackages: ['pino', 'thread-stream'],
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      tap: false,
+      tape: false,
+    }
+    return config
+  },
 }
 
 export default nextConfig
