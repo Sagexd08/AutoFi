@@ -1,0 +1,3 @@
+## 2024-05-23 - Zustand Selector Optimization
+**Learning:** The application uses Zustand for state management, but many components destructure the entire store (`const { prop } = useStore()`). This causes components to re-render on *every* state change, regardless of whether the consumed property changed. This is particularly critical because the `wallet` object in the store is updated frequently, causing widespread unnecessary re-renders across the app.
+**Action:** Always use atomic selectors (`const prop = useStore(state => state.prop)`) to subscribe only to the specific state slices needed. For derived data, calculate it inside the selector to leverage Zustand's equality checking.
